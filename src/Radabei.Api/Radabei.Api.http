@@ -9,3 +9,15 @@ POST http://localhost:5081/api/businesses
 Content-Type: application/json
 
 {"name":"","type":"Repair","address":"Test","city":"Köln","latitude":500,"longitude":6.9}
+
+###
+PUT http://localhost:5081/api/businesses/4
+Content-Type: application/json
+
+{"name":"Kette & Co Köln","type":"RepairAndParts","address":"Aachener Straße 52","city":"Köln","latitude":50.9381,"longitude":6.9232,"phone":"0221 555"}
+
+###
+GET http://localhost:5081/api/businesses/4
+
+###
+DELETE http://localhost:5081/api/businesses/4

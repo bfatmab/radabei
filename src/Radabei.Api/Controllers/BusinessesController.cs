@@ -3,6 +3,7 @@ using Radabei.Api.Models;
 using Microsoft.EntityFrameworkCore;
 using Radabei.Api.Data;
 using Radabei.Api.Dtos;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Radabei.Api.Controllers
 {
@@ -47,5 +48,37 @@ namespace Radabei.Api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = business.Id }, business);
 
         }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update (int id, CreateBusinessRequest request)
+        {
+            var business =await db.Businesses.FindAsync(id);
+            if(business is null)
+            {
+                return NotFound();
+            }
+           business.Name= request.Name;
+           business.Address = request.Address;
+           business.City=request.City;
+           business.Latitude=request.Latitude;
+           business.Longitude= request.Longitude;
+           business.Phone=request.Phone;
+           business.Website =request.Website;
+           business.Type=request.Type;
+            await db.SaveChangesAsync();
+            return NoContent();
+        }
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete (int id)
+    {
+        var business = await db.Businesses.FindAsync(id);
+        if(business is null)
+        {
+            return NotFound();
+        }
+        db.Businesses.Remove(business);
+        await db.SaveChangesAsync();
+        return NoContent();
+    }
     }
 }
