@@ -1,6 +1,5 @@
-@Radabei.Api_HostAddress = http://localhost:5081
+POST http://localhost:5081/api/businesses
+Content-Type: application/json
 
-GET {{Radabei.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
+{"name":"Kette & Co","type":"Repair",
+"address":"Aachener Straße 50","city":"Köln","latitude":50.9381,"longitude":6.9232}
