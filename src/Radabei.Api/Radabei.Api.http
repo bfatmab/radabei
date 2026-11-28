@@ -3,3 +3,9 @@ Content-Type: application/json
 
 {"name":"Kette & Co","type":"Repair",
 "address":"Aachener Straße 50","city":"Köln","latitude":50.9381,"longitude":6.9232}
+
+###
+POST http://localhost:5081/api/businesses
+Content-Type: application/json
+
+{"name":"","type":"Repair","address":"Test","city":"Köln","latitude":500,"longitude":6.9}
