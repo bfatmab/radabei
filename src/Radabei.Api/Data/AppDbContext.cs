@@ -5,7 +5,6 @@ namespace Radabei.Api.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    // Tipi DbSet<Business>, adı Businesses olan property, sonunda = null!;
     public DbSet<Business> Businesses { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
