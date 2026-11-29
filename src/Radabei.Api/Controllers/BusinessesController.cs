@@ -13,11 +13,12 @@ namespace Radabei.Api.Controllers
     {
 
 
-        [HttpGet]
-        public async Task<ActionResult<List<Business>>> GetBusinesses()
-        {
-            return Ok(await db.Businesses.ToListAsync());
-        }
+        // [HttpGet]
+        // public async Task<ActionResult<List<Business>>> GetBusinesses()
+        // {
+        //     return Ok(await db.Businesses.ToListAsync());
+        // }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Business>> GetById(int id)
         {
@@ -68,6 +69,7 @@ namespace Radabei.Api.Controllers
             await db.SaveChangesAsync();
             return NoContent();
         }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete (int id)
     {
@@ -80,5 +82,21 @@ namespace Radabei.Api.Controllers
         await db.SaveChangesAsync();
         return NoContent();
     }
+
+    [HttpGet]
+    public async Task<ActionResult<List<Business>>> GetBusinesses(string? city, BusinessType? type)
+        {
+            var query = db.Businesses.AsQueryable();
+            if(city is not null)
+            {
+                query = query.Where(b=>b.City ==city);
+            }
+            if(type is not null)
+            {
+                query =query.Where(b=>b.Type==type);
+            }
+            var business= await query.OrderBy(b=>b.Name).ToListAsync();
+            return Ok(business);
+        }
     }
 }
