@@ -17,3 +17,11 @@ jobs:
       - run: dotnet restore                # 3. NuGet paketlerini indir
       - run: dotnet build --no-restore     # 4. derle
       - run: dotnet test --no-build        # 5. testleri çalıştır
+      - run: dotnet publish src/Radabei.Api/Radabei.Api.csproj -c Release -o publish   # 6. siteye gidecek dosyaları hazırla
+        if: github.event_name == 'push'
+      - uses: azure/webapps-deploy@v3                        # 7. hazırlanan dosyaları Azure'a gönder
+        if: github.event_name == 'push'
+        with:
+          app-name: radabei
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: publish
