@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Radabei.Api.Controllers;
 using Radabei.Api.Data;
+using Radabei.Api.Dtos;
 using Radabei.Api.Models;
 
 namespace Radabei.Api.Tests;
@@ -34,7 +35,7 @@ public class BusinessesControllerTests
         // ___ 1: listede tam 2 dükkân olmalı
         Assert.Equal(2, businesses.Count);
         // ___ 2: listede adı "Veedel Velo" olan bir dükkân olmalı
-        Assert.Contains(businesses, b=>b.Name =="Veedel Velo");
+        Assert.Contains(businesses, b => b.Name == "Veedel Velo");
     }
     [Fact]
     public async Task GetById_UnknownId_ReturnNotFound()
@@ -42,6 +43,24 @@ public class BusinessesControllerTests
         var controller = new BusinessesController(CreateDb());
         var result = await controller.GetById(999);
         Assert.IsType<NotFoundResult>(result.Result);
-    
+
+    }
+
+    [Fact]
+    public async Task Create_ValidRequestCreated()
+    {
+        var controller = new BusinessesController(CreateDb());
+        var request = new CreateBusinessRequest
+        {
+            Name = "Test Werkstatt",
+            Address = "Teststraße 1",
+            City = "Köln",
+            Latitude = 50.94,
+            Longitude = 6.96,
+            Type = BusinessType.Repair
+        };
+
+        var result = await controller.Create(request);
+        Assert.IsType<CreatedAtActionResult>(result.Result);
     }
 }
