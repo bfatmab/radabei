@@ -1,0 +1,47 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Radabei.Api.Controllers;
+using Radabei.Api.Data;
+using Radabei.Api.Models;
+
+namespace Radabei.Api.Tests;
+
+public class BusinessesControllerTests
+{
+    // Her test için hafızada yeni, boş bir sahte veritabanı kurar
+    private static AppDbContext CreateDb()
+    {
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()) // rastgele isim = her test kendi veritabanını alır
+            .Options;
+        var db = new AppDbContext(options);
+        db.Database.EnsureCreated(); // seed'deki 3 dükkânı içine koyar
+        return db;
+    }
+
+    [Fact] // xUnit'e "bu bir test" der
+    public async Task GetBusinesses_TypeRepair_IncludesRepairAndParts()
+    {
+        // Arrange (hazırla)
+        var controller = new BusinessesController(CreateDb());
+
+        // Act (çalıştır): ?type=Repair isteği atmışız gibi
+        var result = await controller.GetBusinesses(null, BusinessType.Repair);
+
+        // Assert (kontrol et)
+        var ok = Assert.IsType<OkObjectResult>(result.Result);       // cevap 200 OK mi?
+        var businesses = Assert.IsType<List<Business>>(ok.Value);    // içindeki liste
+        // ___ 1: listede tam 2 dükkân olmalı
+        Assert.Equal(2, businesses.Count);
+        // ___ 2: listede adı "Veedel Velo" olan bir dükkân olmalı
+        Assert.Contains(businesses, b=>b.Name =="Veedel Velo");
+    }
+    [Fact]
+    public async Task GetById_UnknownId_ReturnNotFound()
+    {
+        var controller = new BusinessesController(CreateDb());
+        var result = await controller.GetById(999);
+        Assert.IsType<NotFoundResult>(result.Result);
+    
+    }
+}

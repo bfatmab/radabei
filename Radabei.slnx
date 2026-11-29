@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Radabei.Api/Radabei.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Radabei.Api.Tests/Radabei.Api.Tests.csproj" />
+  </Folder>
 </Solution>
