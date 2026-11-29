@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radabei</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Radabei</h1>
+    <p>Fahrradwerkstätten und Ersatzteile in Köln</p>
+  </header>
+  <main>
+    <section class="sidebar">
+      <div class="filters">
+        <button data-type="" class="active">Alle</button>
+        <button data-type="Repair">Werkstatt</button>
+        <button data-type="Parts">Ersatzteile</button>
+      </div>
+      <ul id="list"></ul>
+    </section>
+    <div id="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

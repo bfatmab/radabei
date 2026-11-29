@@ -3,7 +3,6 @@ using Radabei.Api.Models;
 using Microsoft.EntityFrameworkCore;
 using Radabei.Api.Data;
 using Radabei.Api.Dtos;
-using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Radabei.Api.Controllers
 {
@@ -11,13 +10,6 @@ namespace Radabei.Api.Controllers
     [ApiController]
     public class BusinessesController(AppDbContext db) : ControllerBase
     {
-
-
-        // [HttpGet]
-        // public async Task<ActionResult<List<Business>>> GetBusinesses()
-        // {
-        //     return Ok(await db.Businesses.ToListAsync());
-        // }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<Business>> GetById(int id)
