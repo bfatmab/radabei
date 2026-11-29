@@ -1,0 +1,19 @@
+name: CI                      # GitHub'da görünecek isim
+
+on:                           # ne zaman çalışsın?
+  push:
+    branches: [ main ]        # main'e her push'ta
+  pull_request:
+    branches: [ main ]        # ve main'e açılan her PR'da
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest    # GitHub'ın verdiği boş bir Linux bilgisayar
+    steps:
+      - uses: actions/checkout@v4          # 1. repo'daki kodu bu bilgisayara indir
+      - uses: actions/setup-dotnet@v4      # 2. .NET 10'u kur
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore                # 3. NuGet paketlerini indir
+      - run: dotnet build --no-restore     # 4. derle
+      - run: dotnet test --no-build        # 5. testleri çalıştır
