@@ -85,7 +85,7 @@ namespace Radabei.Api.Controllers
             }
             if(type is not null)
             {
-                query =query.Where(b=>b.Type==type);
+                query =query.Where(b=>b.Type==type || b.Type==BusinessType.RepairAndParts);
             }
             var business= await query.OrderBy(b=>b.Name).ToListAsync();
             return Ok(business);

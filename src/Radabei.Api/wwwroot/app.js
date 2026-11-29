@@ -5,8 +5,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 const markers = L.layerGroup().addTo(map);
 
-async function loadBusinesses() {
-    const response = await fetch('/api/businesses');
+
+async function loadBusinesses(type) {
+    let url = '/api/businesses';
+    if(type){
+        url = url + '?type=' + type;
+    }
+    const response = await fetch(url);
     // API'ye GET isteği at, cevabı bekle
     const businesses  =await response.json();
 
@@ -20,5 +25,13 @@ async function loadBusinesses() {
         L.marker([b.latitude,b.longitude]).bindPopup(b.name).addTo(markers);        
     }
 }
-
+// --- FİLTRE BUTONLARI ---
+for (const button of document.querySelectorAll('.filters button')) {  // 3 butonun her biri için:
+    button.addEventListener('click', () => {                           //   tıklanınca:
+        document.querySelector('.filters .active')                     //     şu an seçili butonu bul
+            .classList.remove('active');                               //     seçimini kaldır
+        button.classList.add('active');                                //     tıklananı seçili yap
+        loadBusinesses(button.dataset.type);                           //     o türle listeyi yeniden yükle
+    });
+}
 loadBusinesses();
