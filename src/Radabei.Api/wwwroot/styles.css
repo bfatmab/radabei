@@ -1,1 +1,120 @@
-#map { height: 400px; }
+/* Radabei – "Sage & Rose" (UI UX Pro Max): sade, editoryal, romantik.
+   Palet: Sage Green + Rose Quartz + Chocolate Brown */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #F7F3EE;     /* kırık beyaz: arka plan */
+  --ink: #3B2A24;       /* Chocolate Brown: yazı */
+  --muted: #7A6A62;     /* ikincil yazı */
+  --sage: #9DAE8C;      /* Sage Green: seçili buton */
+  --sage-deep: #5F7352; /* koyu sage: vurgu, bisiklet */
+  --rose: #F8DCDE;      /* açık Rose Quartz: logo, şerit */
+  --cocoa: #6E5248;     /* açık Chocolate: başlık bandı, seçili buton */
+  --card: #FFFFFF;
+  --line: #E6DDD5;      /* ince ayırıcı çizgi */
+  --shadow: 0 1px 2px rgba(59, 42, 36, .06), 0 8px 24px rgba(59, 42, 36, .06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header {
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--cocoa);        /* açık Chocolate bandı */
+  border-radius: 0 0 28px 28px;    /* alt köşeler yumuşak */
+  box-shadow: 0 6px 24px rgba(59, 42, 36, .12);
+}
+header h1 {
+  margin: 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -.5px;
+  color: var(--rose);              /* Rose Quartz logo */
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { fill: none; stroke: var(--rose); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+header h1::after { content: "."; color: var(--sage); }
+header p { margin: 6px 0 0; color: #D9DFCF; font-style: italic; font-family: "Instrument Serif", Georgia, serif; font-size: 18px; }
+
+main {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 16px;                       /* paneller arasında boşluk: keskin birleşim yok */
+  padding: 16px;
+  height: calc(100vh - 81px);
+}
+
+.sidebar { padding: 24px; overflow-y: auto; background: var(--rose); border-radius: 28px; box-shadow: var(--shadow); }  /* yuvarlak pembe panel */
+
+.filters { display: flex; gap: 8px; margin-bottom: 24px; }
+.filters button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms, border-color 200ms;
+}
+.filters button:hover { border-color: var(--sage); background: #EDF1E7; }
+.filters button.active { background: var(--cocoa); border-color: var(--cocoa); color: var(--rose); }
+.filters button:focus-visible { outline: 2px solid var(--sage-deep); outline-offset: 2px; }
+
+#list { list-style: none; margin: 0; padding: 0; }
+#list li {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--cocoa);  /* kahve şerit */
+  transition: border-color 200ms, transform 200ms;
+  animation: fade-up 350ms ease-out both;
+}
+#list li:hover { border-left-color: var(--sage-deep); background: #F4F7F0; transform: translateX(2px); }
+#list li:nth-child(2) { animation-delay: 60ms; }
+#list li:nth-child(3) { animation-delay: 120ms; }
+#list li:nth-child(n+4) { animation-delay: 180ms; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+#map { height: 100%; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+.leaflet-tile-pane { filter: saturate(.65) sepia(.12) hue-rotate(15deg) brightness(1.03); }
+
+/* Kenar çubuğundaki ince çizgili bisiklet (kalıcı süs) */
+.bike { text-align: center; padding: 28px 0; color: var(--sage-deep); }
+.bike p { margin: 8px 0 0; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 18px; }
+.bike svg { animation: ride 900ms ease-in-out infinite alternate; }
+.bike circle, .bike path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bike .frame { stroke: var(--sage-deep); stroke-width: 2.5; }
+.bike .wheel { transform-box: fill-box; transform-origin: center; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ride { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+
+/* Telefon */
+@media (max-width: 768px) {
+  header { padding: 16px 20px; }
+  main { grid-template-columns: 1fr; grid-template-rows: 45vh auto; height: auto; padding: 12px; gap: 12px; }
+  #map { order: -1; }
+  .sidebar { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

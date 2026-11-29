@@ -7,6 +7,7 @@ const markers = L.layerGroup().addTo(map);
 
 
 async function loadBusinesses(type) {
+    
     let url = '/api/businesses';
     if(type){
         url = url + '?type=' + type;
