@@ -63,4 +63,17 @@ public class BusinessesControllerTests
         var result = await controller.Create(request);
         Assert.IsType<CreatedAtActionResult>(result.Result);
     }
+
+    [Fact]
+    public async Task GetNearby_FromDom_RetunCloseFirst()
+    {
+        var controller = new BusinessesController(CreateDb());
+        var result = await controller.GetNearBy(50.9413, 6.9583);   // Dom'dan bak
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var list = Assert.IsType<List<NearbyBusinessResponse>>(ok.Value);
+        Assert.Equal(3, list.Count);                             // 3 dükkân
+        Assert.Equal("Veedel Velo", list[0].Name);               // en yakın
+        Assert.Equal("Rad Werkstatt Ehrenfeld", list[2].Name);   // en uzak
+    }
 }
